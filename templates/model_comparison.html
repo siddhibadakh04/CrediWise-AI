@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Model Comparison | CrediWise AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .comparison-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .comparison-heading {
+            margin-bottom: 30px;
+        }
+
+        .comparison-heading h1 {
+            color: #10213a;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .comparison-heading p {
+            color: #64748b;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .comparison-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .comparison-card h3 {
+            color: #10213a;
+            margin-bottom: 12px;
+        }
+
+        .metric {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1769d2;
+        }
+
+        .metric-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .chart-card h2 {
+            color: #10213a;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+        }
+
+        .insights {
+            background: #edf6ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        .insights h2 {
+            color: #10213a;
+            margin-bottom: 12px;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-heading h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="comparison-container">
+
+    <div class="comparison-heading">
+        <h1>Model Performance Comparison</h1>
+        <p>
+            Evaluate Logistic Regression and XGBoost models
+            using actual experimental results.
+        </p>
+    </div>
+
+    <!-- MODEL METRICS -->
+
+    <div class="comparison-grid">
+
+        <div class="comparison-card">
+            <h3>Logistic Regression</h3>
+
+            <div class="metric">77.07%</div>
+            <div class="metric-label">Accuracy</div>
+
+            <br>
+
+            <div class="metric">83.91%</div>
+            <div class="metric-label">ROC-AUC Score</div>
+        </div>
+
+        <div class="comparison-card">
+            <h3>XGBoost</h3>
+
+            <div class="metric">93.15%</div>
+            <div class="metric-label">Accuracy</div>
+
+            <br>
+
+            <div class="metric">85.54%</div>
+            <div class="metric-label">ROC-AUC Score</div>
+        </div>
+
+    </div>
+
+    <!-- ACCURACY CHART -->
+
+    <div class="chart-card">
+        <h2>Accuracy Comparison</h2>
+
+        <div class="chart-container">
+            <canvas id="accuracyChart"></canvas>
+        </div>
+    </div>
+
+    <!-- ROC AUC CHART -->
+
+    <div class="chart-card">
+        <h2>ROC-AUC Comparison</h2>
+
+        <div class="chart-container">
+            <canvas id="rocChart"></canvas>
+        </div>
+    </div>
+
+    <!-- MODEL INSIGHTS -->
+
+    <div class="insights">
+
+        <h2>Model Performance Insights</h2>
+
+        <p>
+            <strong>Logistic Regression:</strong>
+            Achieved 77.07% accuracy and 83.91% ROC-AUC.
+            It demonstrated higher recall for the default class
+            in the evaluated test results.
+        </p>
+
+        <p>
+            <strong>XGBoost:</strong>
+            Achieved 93.15% accuracy and 85.54% ROC-AUC.
+            It demonstrated stronger overall accuracy, but its
+            default-class recall was lower than Logistic Regression.
+        </p>
+
+        <p>
+            <strong>Conclusion:</strong>
+            XGBoost achieved higher accuracy and ROC-AUC.
+            However, accuracy alone is not sufficient for credit
+            risk assessment. Precision, recall, F1-score and
+            confusion matrices must also be considered.
+        </p>
+
+    </div>
+
+    <p class="disclaimer">
+        Academic project prototype. Predictions are experimental
+        outputs and should not be used as actual loan approval
+        or financial decisions.
+    </p>
+
+</div>
+
+<script>
+
+    // Accuracy comparison
+
+    new Chart(document.getElementById("accuracyChart"), {
+
+        type: "bar",
+
+        data: {
+            labels: ["Logistic Regression", "XGBoost"],
+
+            datasets: [{
+                label: "Accuracy (%)",
+                data: [77.07, 93.15],
+                backgroundColor: ["#3984df", "#13b8a6"],
+                borderRadius: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: "Accuracy (%)"
+                    }
+                }
+            }
+        }
+
+    });
+
+
+    // ROC-AUC comparison
+
+    new Chart(document.getElementById("rocChart"), {
+
+        type: "bar",
+
+        data: {
+            labels: ["Logistic Regression", "XGBoost"],
+
+            datasets: [{
+                label: "ROC-AUC (%)",
+                data: [83.91, 85.54],
+                backgroundColor: ["#3984df", "#13b8a6"],
+                borderRadius: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: "ROC-AUC (%)"
+                    }
+                }
+            }
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

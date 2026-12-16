@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CrediWise AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fb;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .dashboard-header {
+            margin-bottom: 35px;
+        }
+
+        .dashboard-header h1 {
+            color: #142b4a;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            color: #64748b;
+        }
+
+        /* METRIC CARDS */
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #e8edf5;
+            transition: 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-card p {
+            color: #64748b;
+            font-size: 13px;
+            min-height: 35px;
+        }
+
+        .metric-card h2 {
+            color: #164eaa;
+            font-size: 29px;
+            margin: 12px 0;
+        }
+
+        .metric-card small {
+            color: #0d9488;
+            font-weight: 600;
+        }
+
+        /* DASHBOARD SECTIONS */
+
+        .dashboard-section {
+            background: white;
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #e8edf5;
+        }
+
+        .dashboard-section h2 {
+            color: #142b4a;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* CHARTS */
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+        }
+
+        .feature-chart-container {
+            position: relative;
+            width: 100%;
+            height: 430px;
+        }
+
+        /* INSIGHTS */
+
+        .insight-card {
+            background: #f0fdfa;
+            border-left: 4px solid #0d9488;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 18px;
+            color: #334155;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .dashboard-disclaimer {
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .metric-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-container {
+                padding: 15px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 25px;
+            }
+
+            .dashboard-section {
+                padding: 20px;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+
+            .feature-chart-container {
+                height: 400px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <h1>Credit Intelligence Dashboard</h1>
+
+        <p>
+            Machine learning performance, credit analytics
+            and intelligent model insights.
+        </p>
+
+    </div>
+
+
+    <!-- PERFORMANCE CARDS -->
+
+    <div class="metric-grid">
+
+        <div class="metric-card">
+
+            <p>Logistic Regression Accuracy</p>
+
+            <h2>77.07%</h2>
+
+            <small>Test Dataset</small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <p>XGBoost Accuracy</p>
+
+            <h2>93.15%</h2>
+
+            <small>Test Dataset</small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <p>Logistic Regression ROC-AUC</p>
+
+            <h2>83.91%</h2>
+
+            <small>Test Dataset</small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <p>XGBoost ROC-AUC</p>
+
+            <h2>85.54%</h2>
+
+            <small>Test Dataset</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODEL PERFORMANCE CHART -->
+
+    <div class="dashboard-section">
+
+        <h2>Model Performance Comparison</h2>
+
+        <p class="section-description">
+
+            Comparison of Logistic Regression and XGBoost
+            using accuracy and ROC-AUC metrics.
+
+        </p>
+
+        <div class="chart-container">
+
+            <canvas id="performanceChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+    <!-- FEATURE IMPORTANCE CHART -->
+
+    <div class="dashboard-section">
+
+        <h2>Top 10 Important Credit Features</h2>
+
+        <p class="section-description">
+
+            This chart displays the top 10 features ranked
+            by their importance in the trained XGBoost model.
+
+        </p>
+
+        <div class="feature-chart-container">
+
+            <canvas id="featureImportanceChart"></canvas>
+
+        </div>
+
+        <p id="featureStatus" style="color:#64748b; font-size:13px; margin-top:15px;"></p>
+
+    </div>
+
+
+    <!-- MODEL INSIGHTS -->
+
+    <div class="dashboard-section">
+
+        <h2>Model Insights</h2>
+
+        <div class="insight-card">
+
+            <strong>Model Performance:</strong>
+
+            XGBoost achieved higher test accuracy and ROC-AUC
+            than Logistic Regression in this experiment.
+
+        </div>
+
+
+        <div class="insight-card">
+
+            <strong>Feature Analysis:</strong>
+
+            The feature importance chart identifies the
+            financial variables most influential in the
+            trained XGBoost model.
+
+        </div>
+
+
+        <div class="insight-card">
+
+            <strong>Evaluation Consideration:</strong>
+
+            Accuracy alone may be misleading because the
+            dataset contains significantly more non-default
+            cases. Precision, recall, F1-score and ROC-AUC
+            should also be considered.
+
+        </div>
+
+    </div>
+
+
+    <!-- DISCLAIMER -->
+
+    <p class="dashboard-disclaimer">
+
+        <strong>Academic Prototype Disclaimer:</strong>
+
+        CrediWise AI is an educational machine learning project.
+        The displayed metrics are based on the project's test
+        dataset and do not guarantee real-world lending performance.
+        Feature importance represents model behavior and does
+        not establish causal relationships.
+
+    </p>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // CHECK CHART.JS
+
+    if (typeof Chart === "undefined") {
+
+        document.getElementById("featureStatus").textContent =
+            "Chart library could not load. Check your internet connection and refresh.";
+
+        console.error("Chart.js is not loaded.");
+
+        return;
+
+    }
+
+
+    // CHART 1: MODEL PERFORMANCE
+
+    const performanceCanvas =
+        document.getElementById("performanceChart");
+
+    new Chart(performanceCanvas, {
+
+        type: "bar",
+
+        data: {
+
+            labels: ["Accuracy", "ROC-AUC"],
+
+            datasets: [
+
+                {
+
+                    label: "Logistic Regression",
+
+                    data: [77.07, 83.91],
+
+                    backgroundColor: "#2563eb",
+
+                    borderRadius: 7
+
+                },
+
+                {
+
+                    label: "XGBoost",
+
+                    data: [93.15, 85.54],
+
+                    backgroundColor: "#0d9488",
+
+                    borderRadius: 7
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    max: 100,
+
+                    ticks: {
+
+                        callback: function(value) {
+
+                            return value + "%";
+
+                        }
+
+                    }
+
+                }
+
+            },
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom"
+
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // CHART 2: XGBOOST FEATURE IMPORTANCE
+
+    const featureLabels = JSON.parse(
+        '{{ feature_labels | default([], true) | tojson | safe }}'
+    );
+
+    const featureValues = JSON.parse(
+        '{{ feature_values | default([], true) | tojson | safe }}'
+    );
+
+
+    const featureCanvas =
+        document.getElementById("featureImportanceChart");
+
+
+    if (featureLabels.length > 0 && featureValues.length > 0) {
+
+        new Chart(featureCanvas, {
+
+            type: "bar",
+
+            data: {
+
+                labels: featureLabels,
+
+                datasets: [
+
+                    {
+
+                        label: "Feature Importance",
+
+                        data: featureValues,
+
+                        backgroundColor: "#0d9488",
+
+                        borderRadius: 6,
+
+                        barThickness: 22
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                indexAxis: "y",
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        display: false
+
+                    }
+
+                },
+
+                scales: {
+
+                    x: {
+
+                        beginAtZero: true,
+
+                        title: {
+
+                            display: true,
+
+                            text: "Importance Score"
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+        document.getElementById("featureStatus").textContent =
+            "Showing actual feature importance values from the trained XGBoost model.";
+
+    }
+
+    else {
+
+        document.getElementById("featureStatus").textContent =
+            "Feature importance data is unavailable. Check the Flask dashboard route.";
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

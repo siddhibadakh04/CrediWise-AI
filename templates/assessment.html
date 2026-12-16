@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Assessment | CrediWise AI</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .assessment-container {
+            max-width: 1050px;
+            margin: 60px auto;
+            padding: 30px;
+        }
+
+        .assessment-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .assessment-header h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .assessment-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.07);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce2ea;
+            border-radius: 9px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .assessment-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background: #164eaa;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .assessment-btn:hover {
+            background: #123c83;
+        }
+
+        .results-dashboard {
+            display: none;
+            margin-top: 35px;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .results-heading {
+            margin-bottom: 25px;
+        }
+
+        .results-heading h2 {
+            color: #142b4a;
+            margin: 12px 0 5px;
+        }
+
+        .results-tag {
+            color: #087e8b;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .primary-result {
+            background: #102c50;
+            color: white;
+        }
+
+        .result-value {
+            font-size: 38px;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .result-card h2 {
+            font-size: 26px;
+            color: #087e8b;
+            margin: 18px 0;
+        }
+
+        .primary-result h2 {
+            color: white;
+        }
+
+        .result-caption {
+            font-size: 12px;
+            opacity: 0.75;
+        }
+
+        .model-comparison {
+            background: white;
+            padding: 25px;
+            margin-top: 22px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .model-comparison h3 {
+            color: #142b4a;
+        }
+
+        .model-row {
+            margin-top: 25px;
+        }
+
+        .model-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .progress-track {
+            height: 11px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #0d9488);
+            border-radius: 20px;
+            transition: width 1s ease;
+        }
+
+        .results-note {
+            background: #eff6ff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 22px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .download-pdf-btn {
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #0d9488;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .download-pdf-btn:hover {
+            background: #087e72;
+        }
+
+        .download-pdf-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media(max-width: 650px) {
+
+            .form-grid,
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assessment-container {
+                padding: 15px;
+            }
+
+            .results-dashboard {
+                padding: 18px;
+            }
+
+            .assessment-header h1 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="assessment-container">
+
+    <div class="assessment-header">
+
+        <h1>AI Credit Assessment</h1>
+
+        <p>
+            Evaluate borrower default risk using machine learning.
+        </p>
+
+    </div>
+
+
+    <div class="assessment-card">
+
+        <form id="assessmentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number"
+                        name="age"
+                        min="1"
+                        step="1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Monthly Income</label>
+                    <input type="number"
+                        name="MonthlyIncome"
+                        min="0"
+                        step="any"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Debt Ratio</label>
+                    <input type="number"
+                        name="DebtRatio"
+                        min="0"
+                        step="any"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Credit Utilization</label>
+                    <input type="number"
+                        name="RevolvingUtilizationOfUnsecuredLines"
+                        min="0"
+                        step="any"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Open Credit Lines</label>
+                    <input type="number"
+                        name="NumberOfOpenCreditLinesAndLoans"
+                        min="0"
+                        step="1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Real Estate Loans</label>
+                    <input type="number"
+                        name="NumberRealEstateLoansOrLines"
+                        min="0"
+                        step="1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>30–59 Days Past Due</label>
+                    <input type="number"
+                        name="NumberOfTime30-59DaysPastDueNotWorse"
+                        min="0"
+                        step="1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>60–89 Days Past Due</label>
+                    <input type="number"
+                        name="NumberOfTime60-89DaysPastDueNotWorse"
+                        min="0"
+                        step="1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>90+ Days Past Due</label>
+                    <input type="number"
+                        name="NumberOfTimes90DaysLate"
+                        min="0"
+                        step="1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Dependents</label>
+                    <input type="number"
+                        name="NumberOfDependents"
+                        min="0"
+                        step="1"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="assessment-btn">
+                Analyze Credit Risk
+            </button>
+
+        </form>
+
+    </div>
+        <div id="result" class="results-dashboard">
+
+            <div class="results-heading">
+
+                <span class="results-tag">
+                    AI ANALYSIS COMPLETE
+                </span>
+
+                <h2>Credit Risk Assessment</h2>
+
+                <p>Machine learning prediction summary</p>
+
+            </div>
+
+
+            <div class="results-grid">
+
+                <div class="result-card primary-result">
+
+                    <p>Estimated Default Probability</p>
+
+                    <div class="result-value" id="probability">
+                        --%
+                    </div>
+
+                    <span class="result-caption">
+                        XGBoost Model Prediction
+                    </span>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <p>Risk Classification</p>
+
+                    <h2 id="riskLevel">--</h2>
+
+                    <span class="result-caption">
+                        Based on provisional thresholds
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="model-comparison">
+
+                <h3>Model Comparison</h3>
+
+                <p>
+                    Predicted default probability from each model
+                </p>
+
+
+                <div class="model-row">
+
+                    <div class="model-label">
+
+                        <span>Logistic Regression</span>
+
+                        <strong id="lrProbability">--%</strong>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill" id="lrBar"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="model-row">
+
+                    <div class="model-label">
+
+                        <span>XGBoost</span>
+
+                        <strong id="xgbProbability">--%</strong>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill" id="xgbBar"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="model-comparison">
+
+                <h3>AI Risk Explanation</h3>
+
+                <div id="riskExplanation">
+                    Risk insights will appear after assessment.
+                </div>
+
+                <br>
+
+                <h3>Financial Health Recommendations</h3>
+
+                <ul id="recommendations"></ul>
+
+            </div>
+
+            <button type="button"
+                    id="downloadReportBtn"
+                    class="download-pdf-btn"
+                    onclick="downloadPDFReport()">
+
+                Download PDF Report
+
+            </button>
+
+            <div class="results-note">
+
+                <strong>Important:</strong>
+
+                These are experimental machine learning estimates,
+                not guaranteed predictions of future borrower
+                behaviour or actual loan approval decisions.
+
+            </div>
+
+        </div>
+
+
+        <p class="disclaimer">
+
+            Disclaimer: CrediWise AI is an academic machine learning
+            prototype. Predictions are experimental estimates and
+            must not be treated as actual loan approval or financial advice.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    let lastSuccessfulBorrowerData = null;
+
+
+    document.getElementById("assessmentForm")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const formData = new FormData(this);
+
+        const data = Object.fromEntries(formData.entries());
+
+        const button = document.querySelector(".assessment-btn");
+
+        const dashboard = document.getElementById("result");
+
+        const pdfButton = document.getElementById("downloadReportBtn");
+
+        button.disabled = true;
+
+        button.textContent = "Analyzing Credit Risk...";
+
+        dashboard.style.display = "none";
+
+        pdfButton.style.display = "none";
+
+        lastSuccessfulBorrowerData = null;
+
+
+        try {
+
+            const response = await fetch("/predict", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(data)
+
+            });
+
+
+            const result = await response.json();
+
+
+            if (!response.ok || !result.success) {
+
+                throw new Error(
+                    result.error || "Assessment failed."
+                );
+
+            }
+
+            dashboard.style.display = "block";
+
+
+            document.getElementById("probability").textContent =
+                result.primary_probability + "%";
+
+
+            document.getElementById("riskLevel").textContent =
+                result.risk_level;
+
+
+            document.getElementById("lrProbability").textContent =
+                result.lr_probability + "%";
+
+
+            document.getElementById("xgbProbability").textContent =
+                result.xgb_probability + "%";
+
+
+            document.getElementById("lrBar").style.width =
+                Math.max(0, Math.min(100, result.lr_probability)) + "%";
+
+
+            document.getElementById("xgbBar").style.width =
+                Math.max(0, Math.min(100, result.xgb_probability)) + "%";
+
+            lastSuccessfulBorrowerData = data;
+
+            pdfButton.style.display = "block";
+
+            const utilization =
+                Number(data.RevolvingUtilizationOfUnsecuredLines);
+
+            const late30 =
+                Number(data["NumberOfTime30-59DaysPastDueNotWorse"]);
+
+            const late60 =
+                Number(data["NumberOfTime60-89DaysPastDueNotWorse"]);
+
+            const late90 =
+                Number(data.NumberOfTimes90DaysLate);
+
+            const debtRatio =
+                Number(data.DebtRatio);
+
+            const income =
+                Number(data.MonthlyIncome);
+
+
+            let explanations = [];
+
+            let recommendations = [];
+
+
+            if (utilization > 0.75) {
+
+                explanations.push(
+                    "High revolving credit utilization was observed."
+                );
+
+                recommendations.push(
+                    "Consider reducing outstanding revolving credit balances."
+                );
+
+            }
+
+            else if (utilization > 0.30) {
+
+                explanations.push(
+                    "Credit utilization is moderate and could be improved."
+                );
+
+                recommendations.push(
+                    "Monitor credit usage and maintain manageable balances."
+                );
+
+            }
+
+            else {
+
+                explanations.push(
+                    "Credit utilization is relatively low."
+                );
+
+            }
+
+
+            const totalLate = late30 + late60 + late90;
+
+
+            if (totalLate > 0) {
+
+                explanations.push(
+                    "Previous late-payment records were reported."
+                );
+
+                recommendations.push(
+                    "Make payments on time and avoid missing repayment deadlines."
+                );
+
+            }
+
+            else {
+
+                explanations.push(
+                    "No late-payment records were reported in the supplied information."
+                );
+
+            }
+
+
+            if (late90 > 0) {
+
+                explanations.push(
+                    "Previous 90+ day delinquency records require attention."
+                );
+
+                recommendations.push(
+                    "Prioritize resolving overdue accounts and maintaining consistent repayments."
+                );
+
+            }
+
+
+            if (debtRatio > 1) {
+
+                explanations.push(
+                    "The recorded debt ratio is relatively high."
+                );
+
+                recommendations.push(
+                    "Review existing debt obligations and manage additional borrowing carefully."
+                );
+
+            }
+
+            else {
+
+                explanations.push(
+                    "The recorded debt ratio is comparatively lower."
+                );
+
+            }
+
+
+            if (income < 2000) {
+
+                explanations.push(
+                    "The reported monthly income is relatively low."
+                );
+
+                recommendations.push(
+                    "Maintain a practical budget and build an emergency savings reserve."
+                );
+
+            }
+
+            else {
+
+                explanations.push(
+                    "Monthly income information has been considered in the assessment."
+                );
+
+            }
+
+
+            document.getElementById("riskExplanation").innerHTML =
+                explanations.map(item => `<p>• ${item}</p>`).join("");
+
+
+            document.getElementById("recommendations").innerHTML =
+                recommendations.map(item => `<li>${item}</li>`).join("");
+
+
+            if (recommendations.length === 0) {
+
+                document.getElementById("recommendations").innerHTML =
+                    "<li>Continue maintaining responsible credit and repayment habits.</li>";
+
+            }
+
+
+            // Scroll to results
+
+            dashboard.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+
+        }
+
+        catch(error) {
+
+            alert(error.message);
+
+        }
+
+        finally {
+
+            button.disabled = false;
+
+            button.textContent = "Analyze Credit Risk";
+
+        }
+
+    });
+
+    async function downloadPDFReport() {
+
+        const button = document.getElementById("downloadReportBtn");
+
+
+        if (!lastSuccessfulBorrowerData) {
+
+            alert("Please complete a successful credit assessment first.");
+
+            return;
+
+        }
+
+
+        try {
+
+            button.disabled = true;
+
+            button.textContent = "Generating PDF...";
+
+
+            const response = await fetch("/download-report", {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify(lastSuccessfulBorrowerData)
+
+            });
+
+
+            if (!response.ok) {
+
+                const errorData = await response.json();
+
+                throw new Error(
+                    errorData.error || "Unable to generate PDF report."
+                );
+
+            }
+
+
+            const blob = await response.blob();
+
+            const url = window.URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download =
+                "CrediWise_Credit_Assessment_Report.pdf";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            window.URL.revokeObjectURL(url);
+
+
+            button.textContent = "PDF Downloaded Successfully!";
+
+
+        }
+
+        catch(error) {
+
+            alert(error.message);
+
+            button.textContent = "Download PDF Report";
+
+        }
+
+        finally {
+
+            button.disabled = false;
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bulk Assessment | CrediWise AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* MAIN CONTAINER */
+
+        .bulk-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .bulk-header {
+            margin-bottom: 30px;
+        }
+
+        .bulk-header h1 {
+            font-size: 32px;
+            color: #102a43;
+            margin-bottom: 10px;
+        }
+
+        .bulk-header p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* CARDS */
+
+        .bulk-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        /* CSV UPLOAD AREA - FIXED */
+
+        .upload-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+            min-height: 300px;
+            box-sizing: border-box;
+
+            border: 2px dashed #3b82f6;
+            background: #f5f9ff;
+
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 14px;
+
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            background: #edf5ff;
+            border-color: #1769d2;
+        }
+
+        .upload-area h3 {
+            color: #173b65;
+            margin: 10px 0;
+            font-size: 22px;
+        }
+
+        .upload-area p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 4px 0;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        #csvFile {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 15px;
+            color: #087f8c;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* ANALYZE BUTTON */
+
+        .bulk-btn {
+            background: #1769d2;
+            color: white;
+            border: none;
+
+            padding: 13px 25px;
+            border-radius: 8px;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+            margin-top: 22px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            transition: background 0.3s ease;
+        }
+
+        .bulk-btn:hover {
+            background: #1054ad;
+        }
+
+        .bulk-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* LOADING SPINNER */
+
+        .spinner {
+            width: 17px;
+            height: 17px;
+
+            border: 3px solid rgba(255,255,255,0.4);
+            border-top-color: white;
+
+            border-radius: 50%;
+
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* LOADING MESSAGE */
+
+        .loading-message {
+            display: none;
+            margin-top: 18px;
+
+            color: #1769d2;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* HOW IT WORKS */
+
+        .instructions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .instruction-box {
+            background: #f7faff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e6edf5;
+        }
+
+        .instruction-box h3 {
+            color: #173b65;
+            margin-bottom: 10px;
+        }
+
+        .instruction-box p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        .success {
+            background: #eafaf3;
+            color: #087443;
+        }
+
+        /* RESULTS */
+
+        .results-section {
+            display: none;
+            overflow-x: auto;
+        }
+
+        .results-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .results-section th,
+        .results-section td {
+            padding: 12px;
+            border-bottom: 1px solid #e5eaf0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .results-section th {
+            background: #f1f6fc;
+            color: #173b65;
+        }
+
+        /* DOWNLOAD BUTTON */
+
+        .download-btn {
+            display: inline-block;
+
+            background: #07856f;
+            color: white;
+
+            padding: 12px 22px;
+            border-radius: 8px;
+
+            text-decoration: none;
+            margin-top: 20px;
+
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .download-btn:hover {
+            background: #066d5b;
+        }
+
+        /* DISCLAIMER */
+
+        .disclaimer {
+            font-size: 12px;
+            color: #7b8794;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 600px) {
+
+            .bulk-container {
+                padding: 15px;
+                margin: 20px auto;
+            }
+
+            .bulk-card {
+                padding: 22px;
+            }
+
+            .bulk-header h1 {
+                font-size: 25px;
+            }
+
+            .upload-area {
+                min-height: 240px;
+                padding: 25px 15px;
+            }
+
+            .upload-area h3 {
+                font-size: 19px;
+            }
+
+            .bulk-btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="bulk-container">
+
+    <!-- HEADER -->
+
+    <div class="bulk-header">
+
+        <h1>Bulk CSV Assessment</h1>
+
+        <p>
+            Evaluate multiple borrower records simultaneously using
+            CrediWise AI's machine learning credit risk prediction models.
+        </p>
+
+    </div>
+
+
+    <!-- UPLOAD CARD -->
+
+    <div class="bulk-card">
+
+        <h2>Upload Borrower Dataset</h2>
+
+        <p style="color:#64748b; margin:12px 0 25px;">
+
+            Upload your borrower data in CSV format to generate
+            individual credit risk predictions.
+
+        </p>
+
+
+        <form id="bulkForm">
+
+            <!-- CSV UPLOAD -->
+
+            <label for="csvFile" class="upload-area" id="uploadArea">
+
+                <div class="upload-icon">📁</div>
+
+                <h3>Choose your CSV file</h3>
+
+                <p>Click here to browse your files</p>
+
+                <p>Supported format: .csv</p>
+
+                <div class="file-name" id="fileName"></div>
+
+            </label>
+
+
+            <input
+                type="file"
+                id="csvFile"
+                accept=".csv,text/csv"
+                required
+            >
+
+
+            <!-- ANALYZE BUTTON -->
+
+            <button type="submit" class="bulk-btn" id="submitBtn">
+
+                Analyze Borrower Dataset
+
+            </button>
+
+
+            <!-- LOADING MESSAGE -->
+
+            <div class="loading-message" id="loadingMessage">
+
+                Please wait! Analyzing borrower records using AI models...
+
+            </div>
+
+        </form>
+
+
+        <!-- SUCCESS / ERROR MESSAGE -->
+
+        <div id="message" class="message"></div>
+
+
+        <p class="disclaimer">
+
+            Please ensure that your CSV contains the required borrower
+            input columns. Missing numeric values may be imputed by
+            the application's preprocessing logic.
+
+        </p>
+
+    </div>
+
+
+    <!-- HOW IT WORKS -->
+
+    <div class="bulk-card">
+
+        <h2>How It Works</h2>
+
+        <div class="instructions">
+
+            <div class="instruction-box">
+
+                <h3>01. Upload Data</h3>
+
+                <p>
+                    Choose a CSV file containing borrower financial information.
+                </p>
+
+            </div>
+
+
+            <div class="instruction-box">
+
+                <h3>02. AI Analysis</h3>
+
+                <p>
+                    Our trained Logistic Regression and XGBoost models
+                    analyze the records.
+                </p>
+
+            </div>
+
+
+            <div class="instruction-box">
+
+                <h3>03. Risk Prediction</h3>
+
+                <p>
+                    Receive predicted default probabilities and
+                    risk classifications.
+                </p>
+
+            </div>
+
+
+            <div class="instruction-box">
+
+                <h3>04. Download Results</h3>
+
+                <p>
+                    Export the analyzed borrower records as a CSV file.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULTS SECTION -->
+
+    <div class="bulk-card results-section" id="resultsSection">
+
+        <h2>Assessment Results</h2>
+
+        <p id="resultSummary"
+           style="color:#64748b; margin-top:10px;">
+        </p>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Record</th>
+
+                    <th>LR Probability</th>
+
+                    <th>XGBoost Probability</th>
+
+                    <th>Risk Level</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="resultsBody"></tbody>
+
+        </table>
+
+
+        <button class="download-btn" id="downloadBtn">
+
+            Download Results CSV
+
+        </button>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <p style="text-align:center; color:#64748b; font-size:13px;">
+
+        © 2026 CrediWise AI | Intelligent Financial Health & Credit Scoring
+
+    </p>
+
+</div>
+
+
+<script>
+
+    // ELEMENT REFERENCES
+
+    const csvFile = document.getElementById("csvFile");
+
+    const uploadArea = document.getElementById("uploadArea");
+
+    const fileName = document.getElementById("fileName");
+
+    const bulkForm = document.getElementById("bulkForm");
+
+    const message = document.getElementById("message");
+
+    const submitBtn = document.getElementById("submitBtn");
+
+    const loadingMessage = document.getElementById("loadingMessage");
+
+    const resultsSection = document.getElementById("resultsSection");
+
+    const resultsBody = document.getElementById("resultsBody");
+
+    let resultData = [];
+
+
+    // FILE SELECTION
+
+    csvFile.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+
+            const file = this.files[0];
+
+            fileName.textContent = "Selected: " + file.name;
+
+            message.style.display = "none";
+
+        } else {
+
+            fileName.textContent = "";
+
+        }
+
+    });
+
+
+    // DISPLAY MESSAGE
+
+    function showMessage(text, type) {
+
+        message.textContent = text;
+
+        message.className = "message " + type;
+
+        message.style.display = "block";
+
+    }
+
+
+    // BULK PREDICTION
+
+    bulkForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+
+        // CHECK FILE
+
+        if (!csvFile.files.length) {
+
+            showMessage(
+                "Please select a CSV file first.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const file = csvFile.files[0];
+
+
+        // CHECK CSV FORMAT
+
+        if (!file.name.toLowerCase().endsWith(".csv")) {
+
+            showMessage(
+                "Please upload a valid CSV file.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        // PREPARE FORM DATA
+
+        const formData = new FormData();
+
+        formData.append("file", file);
+
+
+        // START LOADING
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerHTML = `
+
+            <span class="spinner"></span>
+
+            Analyzing...
+
+        `;
+
+
+        loadingMessage.style.display = "block";
+
+        message.style.display = "none";
+
+        resultsSection.style.display = "none";
+
+        resultData = [];
+
+
+        try {
+
+            // SEND CSV TO FLASK BACKEND
+
+            const response = await fetch("/bulk-predict", {
+
+                method: "POST",
+
+                body: formData
+
+            });
+
+
+            // GET RESPONSE
+
+            const data = await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error || "Assessment failed."
+                );
+
+            }
+
+
+            if (!Array.isArray(data.results)) {
+
+                throw new Error(
+                    "Invalid prediction response received."
+                );
+
+            }
+
+
+            // STORE PREDICTION RESULTS
+
+            resultData = data.results;
+
+
+            // CLEAR PREVIOUS RESULTS
+
+            resultsBody.innerHTML = "";
+
+
+            // DISPLAY RESULTS
+
+            resultData.slice(0, 100).forEach((row, index) => {
+
+                const tr = document.createElement("tr");
+
+
+                const values = [
+
+                    index + 1,
+
+                    (Number(row.lr_probability) * 100).toFixed(2) + "%",
+
+                    (Number(row.xgb_probability) * 100).toFixed(2) + "%",
+
+                    row.risk_level
+
+                ];
+
+
+                values.forEach(value => {
+
+                    const td = document.createElement("td");
+
+                    td.textContent = value;
+
+                    tr.appendChild(td);
+
+                });
+
+
+                resultsBody.appendChild(tr);
+
+            });
+
+
+            // UPDATE SUMMARY
+
+            document.getElementById("resultSummary").textContent =
+
+                data.total_records +
+                " borrower records analyzed. Showing up to 100 records.";
+
+
+            // SHOW RESULTS
+
+            resultsSection.style.display = "block";
+
+
+            // SUCCESS MESSAGE
+
+            showMessage(
+                "Assessment completed successfully!",
+                "success"
+            );
+
+
+            // SCROLL TO RESULTS
+
+            resultsSection.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+
+        } catch (error) {
+
+            // ERROR HANDLING
+
+            showMessage(
+
+                error.message || "Something went wrong during prediction.",
+
+                "error"
+
+            );
+
+
+        } finally {
+
+            // STOP LOADING
+
+            submitBtn.disabled = false;
+
+            submitBtn.textContent = "Analyze Borrower Dataset";
+
+            loadingMessage.style.display = "none";
+
+        }
+
+    });
+
+
+    // DOWNLOAD RESULTS CSV
+
+    document.getElementById("downloadBtn").addEventListener("click", function () {
+
+        if (!resultData.length) {
+
+            return;
+
+        }
+
+
+        // GET CSV HEADERS
+
+        const headers = Object.keys(resultData[0]);
+
+
+        // ESCAPE CSV VALUES
+
+        const escapeCSV = value => {
+
+            const text = String(value ?? "");
+
+            return '"' + text.replace(/"/g, '""') + '"';
+
+        };
+
+
+        // CREATE CSV CONTENT
+
+        const csv = [
+
+            headers.map(escapeCSV).join(","),
+
+            ...resultData.map(row =>
+
+                headers.map(header => escapeCSV(row[header])).join(",")
+
+            )
+
+        ].join("\n");
+
+
+        // CREATE DOWNLOAD FILE
+
+        const blob = new Blob(
+
+            ["\uFEFF" + csv],
+
+            {
+
+                type: "text/csv;charset=utf-8;"
+
+            }
+
+        );
+
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+
+        link.href = url;
+
+        link.download = "CrediWise_Bulk_Assessment_Results.csv";
+
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+
+        URL.revokeObjectURL(url);
+
+    });
+
+</script>
+
+</body>
+</html>

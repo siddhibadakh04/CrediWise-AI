@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | CrediWise AI</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .about-container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 25px;
+        }
+
+        .about-hero {
+            background: linear-gradient(135deg, #10213a, #1769d2);
+            padding: 65px 35px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .about-hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+            color: #e0eaff;
+        }
+
+        .about-section {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .about-section h2 {
+            color: #10213a;
+            margin-bottom: 18px;
+        }
+
+        .about-section p {
+            color: #64748b;
+            line-height: 1.9;
+        }
+
+        .objective-grid,
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: #f3f8ff;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .info-card h3 {
+            color: #1769d2;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .tech-tag {
+            background: #edf6ff;
+            padding: 14px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #1769d2;
+        }
+
+        .algorithm-list {
+            padding-left: 22px;
+            color: #64748b;
+            line-height: 2;
+        }
+
+        .disclaimer-box {
+            background: #fff7e8;
+            border-left: 5px solid #e8a33b;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .disclaimer-box p {
+            color: #75551c;
+        }
+
+        @media(max-width: 750px) {
+
+            .objective-grid,
+            .technology-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero h1 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="about-container">
+
+    <section class="about-hero">
+
+        <h1>About CrediWise AI</h1>
+
+        <p>
+            An Intelligent Financial Health and Credit Scoring System
+            designed to analyze borrower information and estimate
+            potential credit default risk using Machine Learning.
+        </p>
+
+    </section>
+
+    <section class="about-section">
+
+        <h2>Project Overview</h2>
+
+        <p>
+            CrediWise AI is an AI-powered credit risk assessment
+            platform developed to support the analysis of borrower
+            financial information.
+        </p>
+
+        <p>
+            The system uses machine learning algorithms to evaluate
+            financial indicators, identify patterns in historical
+            credit data, and estimate the probability of serious
+            credit delinquency.
+        </p>
+
+        <p>
+            It provides individual borrower assessment, bulk CSV
+            analysis, model performance comparison, and analytical
+            visualizations through an interactive web interface.
+        </p>
+
+    </section>
+
+    <section class="about-section">
+
+        <h2>Problem Statement</h2>
+
+        <p>
+            Traditional credit risk assessment can involve complex
+            financial information and historical repayment patterns.
+            Identifying borrowers who may experience serious payment
+            difficulties is an important challenge in credit risk
+            management.
+        </p>
+
+        <p>
+            This project explores how machine learning can analyze
+            historical borrower data and provide probability-based
+            credit risk estimates to support financial analysis.
+        </p>
+
+    </section>
+
+    <section class="about-section">
+
+        <h2>Project Objectives</h2>
+
+        <div class="objective-grid">
+
+            <div class="info-card">
+                <h3>Risk Assessment</h3>
+                <p>
+                    Estimate the probability of serious credit
+                    delinquency using trained ML models.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Bulk Processing</h3>
+                <p>
+                    Analyze multiple borrower records through
+                    CSV uploads.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Model Evaluation</h3>
+                <p>
+                    Compare machine learning algorithms using
+                    classification metrics.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about-section">
+
+        <h2>Machine Learning Algorithms</h2>
+
+        <p>
+            Two supervised machine learning algorithms are
+            implemented and evaluated in this project.
+        </p>
+
+        <br>
+
+        <h3>1. Logistic Regression</h3>
+
+        <p>
+            Logistic Regression is a classification algorithm
+            used to estimate the probability of a borrower
+            belonging to the default class.
+        </p>
+
+        <br>
+
+        <h3>2. XGBoost</h3>
+
+        <p>
+            XGBoost is a gradient boosting algorithm that combines
+            multiple decision trees to learn complex relationships
+            in borrower financial information.
+        </p>
+
+        <br>
+
+        <h3>Model Evaluation</h3>
+
+        <ul class="algorithm-list">
+            <li>Accuracy</li>
+            <li>Precision</li>
+            <li>Recall</li>
+            <li>F1-score</li>
+            <li>ROC-AUC</li>
+            <li>Confusion Matrix</li>
+        </ul>
+
+    </section>
+
+    <section class="about-section">
+
+        <h2>Dataset Information</h2>
+
+        <p>
+            This project uses the Give Me Some Credit dataset
+            available through Kaggle.
+        </p>
+
+        <p>
+            The dataset contains historical borrower information,
+            including revolving credit utilization, age, debt ratio,
+            monthly income, credit lines, past-due payment history,
+            real estate loans, and number of dependents.
+        </p>
+
+        <p>
+            The target variable, SeriousDlqin2yrs, indicates whether
+            a borrower experienced serious delinquency within
+            the following two years.
+        </p>
+
+    </section>
+
+    <section class="about-section">
+
+        <h2>Technologies Used</h2>
+
+        <div class="technology-grid">
+
+            <div class="tech-tag">Python</div>
+            <div class="tech-tag">Flask</div>
+            <div class="tech-tag">Pandas</div>
+            <div class="tech-tag">NumPy</div>
+            <div class="tech-tag">Scikit-learn</div>
+            <div class="tech-tag">XGBoost</div>
+            <div class="tech-tag">SMOTE</div>
+            <div class="tech-tag">HTML & CSS</div>
+            <div class="tech-tag">JavaScript</div>
+            <div class="tech-tag">Chart.js</div>
+            <div class="tech-tag">Jupyter Notebook</div>
+            <div class="tech-tag">VS Code</div>
+
+        </div>
+
+    </section>
+
+    <section class="about-section">
+
+        <h2>Academic Project Disclaimer</h2>
+
+        <div class="disclaimer-box">
+
+            <p>
+                CrediWise AI is an academic machine learning
+                prototype developed for educational and
+                experimental purposes.
+            </p>
+
+            <p>
+                Its predictions are estimates based on historical
+                dataset patterns. They are not actual loan
+                approvals, financial advice, or guarantees of
+                future borrower behavior.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CrediWise AI | Intelligent Credit Risk Assessment</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <span>CrediWise<span class="logo-highlight"> AI</span></span>
+    </div>
+
+<nav>
+    <a href="{{ url_for('home') }}" class="active">Home</a>
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('assessment') }}">Credit Assessment</a>
+    <a href="{{ url_for('bulk_assessment') }}">Bulk Assessment</a>
+    <a href="{{ url_for('model_comparison') }}">Model Comparison</a>
+    <a href="{{ url_for('analytics') }}">Analytics</a>
+    <a href="{{ url_for('about') }}">About</a>
+</nav>
+
+    <a href="#assessment" class="nav-button">
+        Get Started <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            AI-POWERED FINANCIAL INTELLIGENCE
+        </div>
+
+        <h1>
+            Smarter Credit Decisions.
+            <span>Powered by AI.</span>
+        </h1>
+
+        <p>
+            Transform financial data into intelligent credit risk insights.
+            CrediWise AI combines machine learning and financial analytics
+            to help assess borrower default risk with confidence.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#assessment" class="primary-button">
+                Explore Credit Assessment
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#features" class="secondary-button">
+                Discover Features
+            </a>
+
+        </div>
+
+        <div class="hero-trust">
+
+            <div class="trust-item">
+                <i class="fa-solid fa-brain"></i>
+                Machine Learning
+            </div>
+
+            <div class="trust-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                Risk Intelligence
+            </div>
+
+            <div class="trust-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                Data Analytics
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-header">
+                <div>
+                    <span class="small-label">CREDIT INTELLIGENCE</span>
+                    <h3>Risk Overview</h3>
+                </div>
+
+                <span class="live-badge">
+                    <span></span> AI Powered
+                </span>
+            </div>
+
+            <div class="score-section">
+
+                <div class="score-circle">
+                    <div class="score-inner">
+                        <strong>AI</strong>
+                        <span>INSIGHTS</span>
+                    </div>
+                </div>
+
+                <div class="score-details">
+                    <h4>Intelligent Analysis</h4>
+                    <p>Machine learning based credit risk assessment.</p>
+                </div>
+
+            </div>
+
+            <div class="metric-grid">
+
+                <div class="metric-card">
+                    <div class="metric-icon blue">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <span>ML Models</span>
+                    <h3>02</h3>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon teal">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span>Risk Analytics</span>
+                    <h3>Real-time</h3>
+                </div>
+
+            </div>
+
+            <div class="insight-box">
+                <i class="fa-solid fa-lightbulb"></i>
+                <div>
+                    <strong>Intelligent Insights</strong>
+                    <p>Understand the factors influencing credit default predictions.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="floating-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <strong>Smart Risk Analysis</strong>
+                <span>Powered by ML</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features section-padding" id="features">
+
+    <div class="section-heading">
+
+        <span class="section-tag">OUR CAPABILITIES</span>
+
+        <h2>Everything You Need for<br>
+            <span>Smarter Credit Intelligence</span>
+        </h2>
+
+        <p>
+            Powerful machine learning tools designed to simplify
+            financial risk analysis.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon blue-bg">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+
+            <h3>Credit Assessment</h3>
+
+            <p>
+                Analyze individual borrower information and estimate
+                the probability of credit default.
+            </p>
+
+            <a href="#assessment">Explore <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon teal-bg">
+                <i class="fa-solid fa-file-csv"></i>
+            </div>
+
+            <h3>Bulk Assessment</h3>
+
+            <p>
+                Process multiple borrower records through CSV uploads
+                and generate consolidated risk results.
+            </p>
+
+            <a href="#assessment">Explore <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon purple-bg">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+            <h3>Model Comparison</h3>
+
+            <p>
+                Compare Logistic Regression and XGBoost using
+                important machine learning performance metrics.
+            </p>
+
+            <a href="#about">Explore <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon orange-bg">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+
+            <h3>Advanced Analytics</h3>
+
+            <p>
+                Visualize credit risk distributions, feature importance
+                and model performance.
+            </p>
+
+            <a href="#about">Explore <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="how-section section-padding" id="how-it-works">
+
+    <div class="section-heading">
+
+        <span class="section-tag">SIMPLE WORKFLOW</span>
+
+        <h2>How <span>CrediWise AI</span> Works</h2>
+
+        <p>Three simple steps to generate intelligent credit risk insights.</p>
+
+    </div>
+
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <i class="fa-solid fa-database"></i>
+            <h3>Enter Financial Data</h3>
+            <p>Provide borrower financial and credit history information.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <i class="fa-solid fa-microchip"></i>
+            <h3>AI Model Analysis</h3>
+            <p>Trained machine learning models analyze the provided data.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Get Risk Insights</h3>
+            <p>View default probability and risk-related insights.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about-section section-padding" id="about">
+
+    <div class="about-content">
+
+        <span class="section-tag">ABOUT THE PROJECT</span>
+
+        <h2>Bringing Intelligence<br>
+            to <span>Credit Risk Analysis</span>
+        </h2>
+
+        <p>
+            CrediWise AI is an AI and machine learning based
+            financial health and credit scoring system. It uses
+            predictive analytics to estimate borrower default risk
+            and provide interpretable financial insights.
+        </p>
+
+        <div class="technology-tags">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Scikit-learn</span>
+            <span>XGBoost</span>
+            <span>Machine Learning</span>
+        </div>
+
+    </div>
+
+    <div class="about-visual">
+        <div class="about-icon">
+            <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <h3>Data Driven.</h3>
+        <h3 class="gradient-text">AI Powered.</h3>
+        <p>Intelligent financial insights through predictive analytics.</p>
+    </div>
+
+</section>
+
+<section class="cta-section" id="assessment">
+
+    <div class="cta-content">
+
+        <span>READY TO EXPLORE?</span>
+
+        <h2>Discover Smarter Credit Risk Insights.</h2>
+
+        <p>
+            Experience machine learning powered borrower risk assessment.
+        </p>
+
+        <button onclick="alert('Credit Assessment module coming next!')">
+            Start Assessment
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <span>CrediWise<span class="logo-highlight"> AI</span></span>
+        </div>
+
+        <p>Intelligent Financial Health and Credit Scoring System.</p>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 CrediWise AI. Academic Project Prototype.</p>
+        <p>AI-Powered Financial Intelligence</p>
+    </div>
+
+</footer>
+
+</body>
+</html>
